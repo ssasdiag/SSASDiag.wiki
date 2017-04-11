@@ -18,7 +18,7 @@ The Collection function allows collection of a range of key diagnostic data eith
 
 ![SSAS Diagnostics Tool - Collection](https://github.com/jonburchel/SSASDiag/blob/master/docs/Documentation_ssasdiag.png)
 
-## SSAS Diagnostics Tool - Analysis
+## [SSAS Diagnostics Tool - Analysis](https://github.com/jonburchel/SSASDiag/wiki/SSAS-Diagnostics---Analysis)
 
 The tool also provides built in Analysis for data collected. Currently there are two top priority analyzers provided:
 Network Traces analyzer reporting summary of details of errors or problems discovered.
