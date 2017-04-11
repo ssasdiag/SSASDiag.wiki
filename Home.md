@@ -4,18 +4,18 @@ The first time the utility runs a warning may appear that Windows protected your
 
 To skip this warning, just click More Info on the dialog, and then Run Anyway. Thereafter the app will launch without this warning.
 
-# # # SSAS Diagnostics Tool
+# SSAS Diagnostics Tool
 
 The SSAS Diagnostics Collector (SSASDiag) is a simple and lightweight data collection utility with minimal dependencies. It is self explanatory and runs directly on any server to capture data from any release of Analysis Services after SQL 2005, for efficient subsequent review and analysis.
 
 The tool provides two primary functions:
 
-## ## ## SSAS Diagnostics Tool - Collection
+## SSAS Diagnostics Tool - Collection
 
 The Collection function allows collection of a range of key diagnostic data either through explicit selection or using a guided wizard based on the type of problem the server encounters.
 ssasdiag.png
 
-## ## ## SSAS Diagnostics Tool - Analysis
+## SSAS Diagnostics Tool - Analysis
 
 The tool also provides built in Analysis for data collected. Currently there are two top priority analyzers provided:
 Network Traces analyzer reporting summary of details of errors or problems discovered.
