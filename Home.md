@@ -12,10 +12,11 @@ The SSAS Diagnostics Collector (SSASDiag) is a simple and lightweight data colle
 
 The tool provides two primary functions:
 
-## SSAS Diagnostics Tool - Collection
+## [SSAS Diagnostics Tool - Collection](https://github.com/jonburchel/SSASDiag/wiki/SSAS-Diagnostics-Tool---Collection)
 
 The Collection function allows collection of a range of key diagnostic data either through explicit selection or using a guided wizard based on the type of problem the server encounters.
-ssasdiag.png
+
+![SSAS Diagnostics Tool - Collection](https://github.com/jonburchel/SSASDiag/blob/master/docs/Documentation_ssasdiag.png)
 
 ## SSAS Diagnostics Tool - Analysis
 
@@ -23,4 +24,4 @@ The tool also provides built in Analysis for data collected. Currently there are
 Network Traces analyzer reporting summary of details of errors or problems discovered.
 Profiler Trace Analyzer allowing in depth analysis, and automatic importation of traces to database for any range of subsequent investigation. This feature exposes 60 unique paths to analyze significant features in a trace for findings very difficult to obtain by any other method.
 
-ssasdiaganalysis.png
+![SSAS Diagnostics - Analysis](https://github.com/jonburchel/SSASDiag/blob/master/docs/Documentation_ssasdiaganalysis.png)
