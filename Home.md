@@ -4,6 +4,8 @@ The first time the utility runs a warning may appear that Windows protected your
 
 To skip this warning, just click More Info on the dialog, and then Run Anyway. Thereafter the app will launch without this warning.
 
+![SmartScreen warning](https://github.com/jonburchel/SSASDiag/blob/master/docs/Home_Windows%20protected%20your%20PC%2C%20Run%20Anyway.jpg)
+
 # SSAS Diagnostics Tool
 
 The SSAS Diagnostics Collector (SSASDiag) is a simple and lightweight data collection utility with minimal dependencies. It is self explanatory and runs directly on any server to capture data from any release of Analysis Services after SQL 2005, for efficient subsequent review and analysis.
