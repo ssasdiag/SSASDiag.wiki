@@ -5,9 +5,9 @@ The SSAS Diagnostics Tool (SSASDiag.exe) provides a simple, lightweight data col
 ![SSAS Diagnostics - Collection](https://github.com/jonburchel/SSASDiag/blob/master/docs/Documentation_ssasdiag.png)
 
 The tool collects the following (all are optional/configurable):
-*Detailed but lightweight server side SSAS profiler trace including relevant events we require to make analysis of the internal costs of various components of the AS engine, important for deep performance review.
-*AS database definitions (XMLA CREATE scripts) for all databases with queries or commands either started or ended during the course of tracing, to allow review of data structures and calculations.
-*SQL data source backups for all databases, including remote SQL sources, prompting user for remote administrator credentials if necessary for each collected data source.
+* Detailed but lightweight server side SSAS profiler trace including relevant events we require to make analysis of the internal costs of various components of the AS engine, important for deep performance review.
+* AS database definitions (XMLA CREATE scripts) for all databases with queries or commands either started or ended during the course of tracing, to allow review of data structures and calculations.
+* SQL data source backups for all databases, including remote SQL sources, prompting user for remote administrator credentials if necessary for each collected data source.
 
 ![Authentication Prompt](https://github.com/jonburchel/SSASDiag/blob/master/docs/Documentation_authentication_prompt.png)
 
@@ -23,14 +23,14 @@ Details of the specific build version, edition, and mode of the AS instance.
 
 Features of the tool include:
 
-*A Simple Wizard to guide users to selection of ideal diagnostics for several common problem types.
-*Enumerates all instances of SQL Server Analysis Services on the local machine automatically.
-*Supports all releases of SQL Server from 2005 through 2016.
-*Highly portable with no dependencies other than default OS included .NET frameworks. Tested on servers as old as 2008 with clean default installs, requiring no additional dependencies to run.
-*Names all files consistently with server host name, AS instance name, time of capture in UTC format to avoid all ambiguity of analysis in disparate time zones.
-*Rollover supported for logs to allow long running of the tool, so old logs failing to capture intermittent issues can be discarded without disrupting data capture.
-*Automatic cleanup of all collection files. A simple zip file (or rolled over series of them, if zip size also exceeds configured rollover size) is left and named in the same location as the initial .exe.
-*No need to request elevation of privilege to run and correctly obtain administrative rights required for Performance Monitor logging locally with access to the SSAS binaries to load those counters specifically. Instead, the tool automatically prompts for Administrator access when it is run so the user cannot forget to elevate credentials, potentially causing failure of collection then.
+* A Simple Wizard to guide users to selection of ideal diagnostics for several common problem types.
+* Enumerates all instances of SQL Server Analysis Services on the local machine automatically.
+* Supports all releases of SQL Server from 2005 through 2016.
+* Highly portable with no dependencies other than default OS included .NET frameworks. Tested on servers as old as 2008 with clean default installs, requiring no additional dependencies to run.
+* Names all files consistently with server host name, AS instance name, time of capture in UTC format to avoid all ambiguity of analysis in disparate time zones.
+* Rollover supported for logs to allow long running of the tool, so old logs failing to capture intermittent issues can be discarded without disrupting data capture.
+* Automatic cleanup of all collection files. A simple zip file (or rolled over series of them, if zip size also exceeds configured rollover size) is left and named in the same location as the initial .exe.
+* No need to request elevation of privilege to run and correctly obtain administrative rights required for Performance Monitor logging locally with access to the SSAS binaries to load those counters specifically. Instead, the tool automatically prompts for Administrator access when it is run so the user cannot forget to elevate credentials, potentially causing failure of collection then.
 * Automatically self-updates and fully sandboxes itself to avoid any dependencies or cleanup.
 * Built in bug reporting and feedback mechanism.
 * Full schedulability of stop and start.
