@@ -1,8 +1,8 @@
-************†Note regarding SmartScreen warning on first run************
+###### ************†Note regarding SmartScreen warning on first run************
 
-The first time the utility runs a warning may appear that Windows protected your PC: SmartScreen prevented an unrecognized app from starting. Running the app might put your PC at risk. This occurs because the executable is unsigned and was downloaded from the Internet zone. If you prefer you can clone the source code directly to open the solution in Visual Studio 2013 (or later) and build the executable directly yourself. Browse the source code and all its history through the Source Code tab.
+###### The first time the utility runs a warning may appear that Windows protected your PC: SmartScreen prevented an unrecognized app from starting. Running the app might put your PC at risk. This occurs because the executable is unsigned and was downloaded from the Internet zone. If you prefer you can clone the source code directly to open the solution in Visual Studio 2013 (or later) and build the executable directly yourself. Browse the source code and all its history through the Source Code tab.
 
-To skip this warning, just click More Info on the dialog, and then Run Anyway. Thereafter the app will launch without this warning.
+###### To skip this warning, just click More Info on the dialog, and then Run Anyway. Thereafter the app will launch without this warning.
 
 ![SmartScreen warning](https://github.com/jonburchel/SSASDiag/blob/master/docs/Home_Windows%20protected%20your%20PC%2C%20Run%20Anyway.jpg)
 
