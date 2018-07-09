@@ -1,3 +1,5 @@
+# The Rules for Rule Expressions
+
 The Performance Monitor analysis feature in SSASDiag allows the creation of arbitrarily defined rules against any performance counters, not just a fixed rule set initially provided in the tool, so it can be expanded over time and any user can create new rules.
 
 Each rule consists of three components.  At least one counter or wildcard counter series are selected as targets for analysis by the rule.  After selection by dragging from the available counters in the log onto the rule counter list, these can be used subsequently in Rule Expressions, defined below.  
@@ -12,14 +14,14 @@ Series can be combined with other series, to create new series, within expressio
 
 2) Series with wildcards can only be combined with other series with the same root path.  For example, LogicalDisk\*\*, which represents all of the logical disk counters, for all of their instances, cannot be combined with Memory\*, representing all memory counters.  However, you could combine a specific memory counter with LogicalDisk\*\*, to add or subtract its values at each point in time to the values of each disk counter (not that you would do that specifically, but just one example of a permissible expression):
 
-Valid examples:
+## Valid examples:
 
-[PhysicalDisk\% Disk Read Time\*] + [Memory\Available MBytes] <-- wildcard counter with single counter, ok
-[PhysicalDisk\% Disk Read Time\*] + (([Memory\Available MBytes] + [Memory\*].Count) * 1024) <-- wildcard counter, single counter, scalar function, and scalar, ok.
-[PhysicalDisk\% Disk Read Time\*].Avg + [Memory\*].Count <-- wildcard counter function with cardinality, plus scalar Count function, ok.
-[PhysicalDisk\% Disk Read Time\*] + [PhysicalDisk\Avg. Disk Read Queue Length\*]  <-- wildcard counters with same cardinality, ok. (Both resolve to different counter, for the same list of disks, and can be combined then.)
+* [PhysicalDisk\% Disk Read Time\*] + [Memory\Available MBytes] <-- wildcard counter with single counter, ok
+* [PhysicalDisk\% Disk Read Time\*] + (([Memory\Available MBytes] + [Memory\*].Count) * 1024) <-- wildcard counter, single counter, scalar function, and scalar, ok.
+* [PhysicalDisk\% Disk Read Time\*].Avg + [Memory\*].Count <-- wildcard counter function with cardinality, plus scalar Count function, ok.
+* [PhysicalDisk\% Disk Read Time\*] + [PhysicalDisk\Avg. Disk Read Queue Length\*]  <-- wildcard counters with same cardinality, ok. (Both resolve to different counter, for the same list of disks, and can be combined then.)
 
-Invalid examples:
+## Invalid examples:
 
-[PhysicalDisk\% Disk Read Time\*] + [Memory\*], wildcard counters with different cardinality, invalid.
-[PhysicalDisk\% Disk Read Time\*].Avg + [Memory\*].AvgExcludeZero, wildcard counter functions of different cardinality, invalid.
+* [PhysicalDisk\% Disk Read Time\*] + [Memory\*], wildcard counters with different cardinality, invalid.
+* [PhysicalDisk\% Disk Read Time\*].Avg + [Memory\*].AvgExcludeZero, wildcard counter functions of different cardinality, invalid.
