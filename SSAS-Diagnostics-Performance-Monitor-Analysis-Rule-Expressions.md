@@ -1,18 +1,20 @@
 # The Rules for Rule Expressions
 
-The Performance Monitor analysis feature in SSASDiag allows the creation of arbitrarily defined rules against any performance counters, not just a fixed rule set initially provided in the tool, so it can be expanded over time and any user can create new rules.
+The Performance Monitor analysis feature in SSASDiag allows creation of arbitrarily defined rules against any performance counters, not just the fixed rule set initially provided in the tool (primarily for cases involving Analysis Services database performance).  This feature allows any user to create new rules and share them so the rule set can grow over time to cover more scenarios.
 
-Each rule consists of three components.  At least one counter or wildcard counter series are selected as targets for analysis by the rule.  After selection by dragging from the available counters in the log onto the rule counter list, these can be used subsequently in Rule Expressions, defined below.  
+Each rule consists of three components.  At least one counter or wildcard counter series must be selected as targets for analysis by the rule.  After selection by dragging from the available counters in the log onto the rule counter list, these can be used subsequently in Rule Expressions, defined in the area below.  Counters can be dragged onto expressions to add them directly.
 
-Rule expressions can have differing cardinality.  Scalar expressions simply return a single value, like a constant number, or another scalar expression that resolves to a number.  Single series without a wildcard also produce scalar expressions when any counter functions are invoked on them.  The special Count counter function resolves to a scalar number even when wildcard counters are selected.  Otherwise, counter functions keep the same cardinality as the wildcard series from which they are taken.
+Rule expressions can have differing cardinality.  Scalar expressions simply return a single value, like a constant number, or another scalar expression that resolves to a number.  Single counters without a wildcard also produce scalar expressions when any counter functions are invoked on them, or otherwise.  The special Count counter function resolves to a scalar number even when wildcard counters are selected.  Otherwise, counter functions retain the cardinality of the wildcard counters from which they are taken.
 
-At least one scalar rule expression must be defined as the error threshold value, and an optional warning threshold value.
+At least one scalar rule expression must be defined as the error threshold value, and another as an optional warning threshold value.
 
-Series can be combined with other series, to create new series, within expressions also.  These can then be used instead of the underlying counter series from which they were drawn, for the basis of complex comparisons in a rule.  There are simple rules for combining series, though:
+Beyond scalar expressions, rules support counter expressions and wildcard expressions too.  Entire counters and wildcard counters can be combined with others, to create new series that combine each data point for the underlying counters.  These can then be used instead of the underlying counter series from which they were drawn, as the basis of complex comparisons in a rule.  There are a few simple constraints for combining wildcard counters, though:
 
-1) Series without any wildcards are always combinable with any other series, wildcard or not.  The result produces a new wildcard series with the same counters originally in the wildcard, but the singular series combined with each wildcard series.
+1) Counters without any wildcards are always combinable with any other counters, wildcard or not.  The result produces a new wildcard counter with the same underlying objects originally represented in the wildcard, but with the singular series combined with each wildcard series the same.
 
-2) Series with wildcards can only be combined with other series with the same root path.  For example, LogicalDisk\*\*, which represents all of the logical disk counters, for all of their instances, cannot be combined with Memory\*, representing all memory counters.  However, you could combine a specific memory counter with LogicalDisk\*\*, to add or subtract its values at each point in time to the values of each disk counter (not that you would do that specifically, but just one example of a permissible expression):
+2) Series with wildcards can only be combined with other series having the same root path.  For example, LogicalDisk\*\*, which represents all of the logical disk counters, for all of their instances, cannot be combined with Memory\*, representing all memory counters.  However, one could combine a specific memory counter with LogicalDisk\*\*, to add or subtract its values at each point in time to the values of each underlying disk instance (not that you would do that specifically, but just as one example of a permissible wildcard counter expression).
+
+Below are some examples of valid and invalid expressions.
 
 ## Valid examples:
 
