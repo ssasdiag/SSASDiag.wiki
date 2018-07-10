@@ -27,3 +27,9 @@ Below are some examples of valid and invalid expressions.
 
 * [PhysicalDisk\% Disk Read Time\*] + [Memory\*], wildcard counters with different cardinality, invalid.
 * [PhysicalDisk\% Disk Read Time\*].Avg + [Memory\*].AvgExcludeZero, wildcard counter functions of different cardinality, invalid.
+
+One final caveat is that expressions can refer to other expressions of matching wildcard cardinality, singular series, or scalar types, but can only refer to expressions prior to them in the list.  Expressions are parsed from the top of the list down.
+
+If it all sounds confusing, just try creating a rule or look at existing rules for good examples, and it should quickly become more apparent how they can work.  The user interface will validate the expressions and inform you why they are invalid if any constraints are violated.
+
+With wildcard counters, the threshold check is made against each counter in the series individually, and the rule will warn or fail if any counters within it do, but also highlight the warning/failing instances accordingly, in addition to highlighting the threshold regions, so you can identify specific failure points easily in the output.
