@@ -32,4 +32,4 @@ One final caveat is that expressions can refer to other expressions of matching 
 
 If it all sounds confusing, just try creating a rule or look at existing rules for good examples, and it should quickly become more apparent how they can work.  The user interface will validate the expressions and inform you why they are invalid if any constraints are violated.
 
-With wildcard counters, the threshold check is made against each counter in the series individually, and the rule will warn or fail if any counters within it do, but also highlight the warning/failing instances accordingly, in addition to highlighting the threshold regions, so you can identify specific failure points easily in the output.
+With wildcard counters, the threshold check is made against each counter in the series individually.  The rule will warn or fail if any counters within it do, but also highlight the warning/failing instances accordingly.  Threshold regions are also highlighted so specific failure points can readily be identified in the output.
